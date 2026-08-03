@@ -13,6 +13,31 @@ own Vercel account.
 - **All the slide images in one folder**, named so the order is obvious
   (`01.jpg`, `02.jpg`, … — not `final_v3_REAL.jpg`)
 
+## A note on privacy
+
+The prompt makes Claude stop and ask whether the slides are confidential *before* it
+deploys, because the answer is awkward: on Vercel's free Hobby plan the production URL
+is always publicly accessible. Hobby only offers Vercel Authentication with Standard
+Protection, which covers preview URLs and leaves the production domain open.
+
+Real access control on a live deck means a **Pro plan plus the Advanced Deployment
+Protection add-on at $150/month** (password protection / private production
+deployments), with a 30-day minimum before you can cancel. Not worth it for a deck.
+
+Practical free options, in the order they usually make sense:
+
+1. **Unguessable URL** — don't index it, don't share it beyond the client. This is
+   what bn-decks relies on today. Obscurity, not security.
+2. **`robots.txt` + `noindex`** — keeps it out of search results. Doesn't stop anyone
+   holding the link.
+3. **Give it an end date.** Decide up front how long it needs to be up, then set a
+   calendar reminder to take it down. The prompt asks for this and has Claude write
+   the date and the one takedown command into the project README, so the reminder has
+   somewhere to point. No automation, nothing to maintain — just a date and a nudge.
+
+If someone needs a genuinely gated deck, route it through you rather than having them
+solve it on their own Vercel account.
+
 ## How they use it
 
 1. Open a terminal, `cd` to anywhere they want the project to live, run `claude`
@@ -82,7 +107,28 @@ paste the URL into an email or Slack. Use the first slide as the preview image.
 Run it locally and give me the localhost URL. Wait for me to say it looks right
 before you deploy anything.
 
-**6. Deploy it**
+**6. Ask me about privacy before you deploy anything**
+
+Once this is deployed, anyone who has the link can see it. A Vercel URL on the free
+plan is public and is not password protected, and search engines can find it.
+
+So before you deploy, ask me directly: are these slides confidential? If I say yes,
+don't deploy — tell me my options and wait. Properly locking down a live Vercel URL
+is a paid add-on and it's expensive, so the realistic answers are more likely: keep
+the URL long and unguessable and don't share it beyond the client, take the deck down
+once they've seen it, or check with Kells before going ahead.
+
+Also ask whether I want the deck hidden from search engines. If yes, add a
+`robots.txt` that disallows everything and a `noindex` meta tag. That's free, and it
+doesn't stop anyone with the link — be clear with me about that difference.
+
+Then ask me how long the deck needs to stay up — a week, a month, indefinitely. If I
+give you a date, work out the actual calendar date, put it at the top of the README
+along with the single command that takes the deck down, and remind me at the end to
+set a calendar reminder for that date. Don't build any automation for this; a date and
+a reminder is all I want.
+
+**7. Deploy it**
 
 Deploy to Vercel using the Vercel CLI. I may not have an account, and I'm probably
 not logged in — handle that one step at a time. If there's a login I have to complete
@@ -91,10 +137,11 @@ myself in a browser, tell me plainly and wait for me.
 When it's done, give me the public URL, and confirm you actually loaded it and the
 slides appear.
 
-**7. Tell me how to update it**
+**8. Tell me how to update it**
 
 Write a short `README.md` in the project in plain language: how to add a slide,
-replace a slide, reorder slides, and redeploy. Assume I will have forgotten all of
-this by next month.
+replace a slide, reorder slides, redeploy, and take the whole thing down. Put the
+takedown date at the top if I gave you one. Assume I will have forgotten all of this
+by next month.
 
 Ask me anything you need instead of guessing — especially about slide order.

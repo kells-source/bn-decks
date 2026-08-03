@@ -12,9 +12,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Per-deck titles and link previews come from `app/[deck]/page.tsx`. These are
+// only the fallbacks. metadataBase is set explicitly so Open Graph image URLs
+// resolve absolutely instead of falling back to localhost.
 export const metadata: Metadata = {
-  title: "Seminole Big Cypress — Design Additions 2026",
-  description: "Design review deck",
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000",
+  ),
+  title: "Deck",
+  description: "Client deck viewer",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

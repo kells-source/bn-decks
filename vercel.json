@@ -1,12 +1,21 @@
 {
   "headers": [
     {
-      "source": "/deck.pdf",
+      "source": "/decks/:slug/deck.pdf",
       "headers": [
         {
           "key": "Content-Type",
           "value": "application/pdf"
         },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/decks/:slug/:slide*",
+      "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
